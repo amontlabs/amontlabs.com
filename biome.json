@@ -1,18 +1,7 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
   "files": {
-    "includes": [
-      "**",
-      "!dist",
-      "!.astro",
-      "!.proof",
-      "!public",
-      "!**/*.astro",
-      "!src/scripts/signature.js",
-      "!src/data/activity.json",
-      "!src/data/activity-summaries.json",
-      "!src/data/activity-explainers.json"
-    ]
+    "includes": ["**", "!dist", "!.astro", "!.proof", "!public", "!**/*.astro"]
   },
   "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 110 },
   "linter": { "enabled": true, "rules": { "recommended": true } },

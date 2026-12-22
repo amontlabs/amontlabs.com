@@ -1,153 +1,163 @@
 ---
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import Journal from "../components/Journal.astro";
+import { Image } from "astro:assets";
+import posterLight from "../assets/signature/poster-light.png";
+import Logo from "../components/Logo.astro";
+import projects from "../data/projects.json";
 import Base from "../layouts/Base.astro";
+
+// Floored to the nearest hundred so it never overclaims (e.g. 2,654 -> 2,600+)
+const lcuStars = `${(Math.floor(projects.lcu.stars / 100) * 100).toLocaleString("en-US")}+`;
 ---
 
 <Base>
-  <Header />
-  <main class="is-landing">
-    <Hero />
-    <Journal />
-    <footer class="foot wrap">
-      <a class="foot-legal mono" href="/legal">Legal</a>
-      <p>Amont, <i>n. m.</i> The upstream side of a river, toward its source. From <i>à mont</i>, “toward the mountain”.</p>
+  <div class="mtn" aria-hidden="true">
+    <Image
+      src={posterLight}
+      width={2160}
+      widths={[960, 1440, 2160]}
+      sizes="(max-width: 560px) 120vw, min(1080px, 76vw)"
+      format="webp"
+      quality={75}
+      alt=""
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+
+  <main class="page">
+    <h1 class="sr-only">Amont Labs</h1>
+    <Logo />
+
+    <div class="prose">
+      <p>Building <a href="https://ravine.sh" target="_blank" rel="noopener">Ravine</a>: isolated computers for agents on an opinionated core of deterministic primitives. It handles isolation and enforcement outside the VM, exposing an API teams can build on without starting from scratch.</p>
+      <p>Amont Labs also built and maintains <a href="https://github.com/amontlabs/lcu" target="_blank" rel="noopener">LCU</a> ({lcuStars} stars on GitHub), is among the top contributors to <a href="https://github.com/superradcompany/microsandbox" target="_blank" rel="noopener">microsandbox</a>, and contributes to <a href="https://github.com/libkrun/libkrun" target="_blank" rel="noopener">libkrun</a>.</p>
+      <p>Independent open-source software by <a href="https://polarzero.xyz" target="_blank" rel="noopener">Antton Lepretre</a> (polarzero), based in Paris.</p>
+      <p class="contact"><a href="mailto:hello@amontlabs.com" id="mail">hello@amontlabs.com</a><span class="copied" id="copied" aria-live="polite"></span><span class="sep" aria-hidden="true">·</span><a href="https://github.com/amontlabs" target="_blank" rel="noopener">GitHub</a><span class="sep" aria-hidden="true">·</span><a href="https://x.com/amontlabs" target="_blank" rel="noopener">X</a><span class="sep" aria-hidden="true">·</span><a href="https://www.linkedin.com/company/amontlabs" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+
+    <footer>
+      <a href="/legal">Legal</a>
     </footer>
   </main>
+
+  <script is:inline>
+    (() => {
+      const mail = document.getElementById("mail");
+      const copied = document.getElementById("copied");
+      if (!mail || !copied) return;
+      let timer;
+      mail.addEventListener("click", async (e) => {
+        if (e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        try {
+          await navigator.clipboard.writeText("hello@amontlabs.com");
+        } catch {
+          location.href = mail.href;
+          return;
+        }
+        copied.textContent = "Copied";
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          copied.textContent = "";
+        }, 1600);
+      });
+    })();
+  </script>
 </Base>
 
 <style>
-  /* one screen: the mountain takes whatever height the panel and the last line leave */
-  .is-landing {
-    display: flex;
-    flex-direction: column;
-    min-height: 100svh;
+  .mtn {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
   }
-  .is-landing :global(.hero) {
-    flex: 1 0 auto;
-    min-height: 132px !important;
+
+  .mtn :global(img) {
+    position: absolute;
+    right: -5%;
+    bottom: -8%;
+    width: min(1080px, 76vw);
+    height: auto;
+    display: block;
+    user-select: none;
+    filter: grayscale(1) brightness(1.03) contrast(1.12);
+    mix-blend-mode: multiply;
+    opacity: 0.44;
+    -webkit-mask-image: radial-gradient(ellipse 74% 78% at 72% 62%, #000 18%, rgba(0, 0, 0, 0.48) 54%, transparent 84%);
+    mask-image: radial-gradient(ellipse 74% 78% at 72% 62%, #000 18%, rgba(0, 0, 0, 0.48) 54%, transparent 84%);
   }
-  .is-landing :global(section.block) {
-    padding-top: 0 !important;
+
+  @media (prefers-color-scheme: dark) {
+    .mtn :global(img) {
+      filter: grayscale(1) brightness(1.03) contrast(1.12) invert(1);
+      mix-blend-mode: screen;
+      opacity: 0.42;
+    }
   }
-  .is-landing :global(.hero-text) {
+
+  .prose {
+    margin-top: 36px;
+  }
+
+  .prose p {
+    text-wrap: pretty;
+  }
+
+  .prose p + p {
+    margin-top: 22px;
+  }
+
+  .prose p.contact {
+    margin-top: 28px;
+  }
+
+  .sep {
+    margin: 0 9px;
+    color: var(--secondary);
+  }
+
+  .copied {
+    margin-left: 6px;
+    font: 400 12px / 1 var(--mono);
+    color: var(--secondary);
+  }
+
+  .copied:empty {
     display: none;
   }
-  /* the last line: the legal notice at the left, the definition at the right */
-  .foot {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 6px 32px;
-    padding-top: 12px;
-    padding-bottom: 16px;
-  }
-  .foot p {
-    font-family: var(--serif);
-    font-size: 14px;
+
+  footer {
+    margin-top: 56px;
+    font-size: 12.5px;
     line-height: 20px;
-    color: var(--secondary);
-    text-align: right;
   }
-  .foot p i {
-    font-style: italic;
-  }
-  .foot-legal {
-    position: relative;
-    flex: none;
-    font-size: 11px;
-    line-height: 20px;
+
+  footer a {
     color: var(--secondary);
+    text-decoration: none;
     transition: color 0.15s;
   }
-  /* a 44px target around a small word */
-  .foot-legal::after {
-    content: "";
-    position: absolute;
-    inset: -12px -10px;
+
+  footer a:hover {
+    color: var(--text);
   }
-  .foot-legal:hover {
-    color: var(--link);
-  }
-  .foot-legal:focus-visible {
-    outline-offset: 4px;
-  }
-  /* both sit on the scene: the page colour hugs the letters */
-  .foot :is(p, a) {
-    text-shadow:
-      0 0 3px var(--bg),
-      0 0 8px var(--bg);
-  }
-  /* phones: the panel is a sheet down to the bottom; the last line sits on it, aligned with everything above, the
-     legal notice at its right */
-  @media (max-width: 599px) {
-    .foot {
-      flex-direction: row-reverse;
-      padding-top: 16px;
-      padding-bottom: calc(20px + env(safe-area-inset-bottom));
-      background: var(--bg);
+
+  @media (max-width: 560px) {
+    .prose {
+      margin-top: 28px;
     }
-    .foot p {
-      text-align: left;
-      text-wrap: pretty;
+
+    footer {
+      margin-top: 44px;
     }
-  }
-  /* under 900px wide the panel is compact: where the page does scroll, the mountain band is a short one */
-  @media (max-width: 899px) {
-    .is-landing :global(.hero) {
-      min-height: 56px !important;
-    }
-  }
-  /* under 900px wide, with 520px of height: exactly one screen. The mountain takes what the panel leaves; the
-     definition only shows where there is room for it, the legal notice always. If the panel ever outgrows the
-     screen, the script sets .is-loose and it scrolls. */
-  @media (max-width: 899px) and (min-height: 520px) {
-    .is-landing:not(.is-loose) {
-      height: 100svh;
-      min-height: 0;
-      overflow: hidden;
-    }
-    .is-landing:not(.is-loose) :global(.hero) {
-      flex: 1 1 0;
-      min-height: 48px !important;
-    }
-    .is-landing:not(.is-loose) .foot {
-      padding-top: 6px;
-      padding-bottom: calc(10px + env(safe-area-inset-bottom));
-    }
-    .is-landing:not(.is-loose) .foot p {
-      display: none;
-    }
-  }
-  @media (max-width: 599px) and (min-height: 800px) {
-    .is-landing:not(.is-loose) .foot {
-      padding-top: 10px;
-      padding-bottom: calc(18px + env(safe-area-inset-bottom));
-    }
-    .is-landing:not(.is-loose) .foot p {
-      display: block;
-    }
-  }
-  @media (min-width: 720px) and (max-width: 899px) and (min-height: 700px), (min-width: 600px) and (max-width: 719px) and (min-height: 800px) {
-    .is-landing:not(.is-loose) .foot {
-      padding-top: 12px;
-      padding-bottom: 16px;
-    }
-    .is-landing:not(.is-loose) .foot p {
-      display: block;
-    }
-  }
-  @media (min-width: 600px) and (max-width: 899px) {
-    .foot p {
-      text-wrap: balance;
-    }
-  }
-  /* one screen never scrolls, so it needs no room kept for a scrollbar: the margins stay even */
-  @media (max-width: 899px) and (min-height: 520px) {
-    :global(html:has(.is-landing:not(.is-loose))) {
-      scrollbar-gutter: auto;
+
+    .mtn :global(img) {
+      width: 124vw;
+      right: -22%;
+      bottom: -4%;
+      opacity: 0.28;
     }
   }
 </style>

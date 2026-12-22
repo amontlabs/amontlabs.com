@@ -1,85 +1,24 @@
-/* Registered so theme changes can interpolate them (see html.theme-anim in global.css). */
-@property --bg {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #f7f8f5;
-}
-@property --text {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #101418;
-}
-@property --secondary {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #5c636a;
-}
-@property --line {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #dcdfd9;
-}
-@property --panel {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #edefea;
-}
-@property --link {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #067a9c;
-}
-
-/* Brand tokens. Source of truth: amontlabs/amont, brand/colors/colors.css (semantic names kept). */
 :root {
-  --ink: #101418;
-  --paper: #f7f8f5;
-  --glacier: #edefea;
-  --scree: #5c636a;
-  --rule: #dcdfd9;
-  --fonte: #0f9ac3;
-  --fonte-text: #067a9c;
-
-  --bg: var(--paper);
-  --text: var(--ink);
-  --secondary: var(--scree);
-  --line: var(--rule);
-  --panel: var(--glacier);
-  --accent: var(--fonte);
-  --link: var(--fonte-text);
-  --focus: var(--fonte);
+  --bg: #f7f8f5;
+  --text: #111111;
+  --body: #3c3c3c;
+  --secondary: #747474;
+  --line: #dfdfdc;
+  --underline: #b8b8b6;
 
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-
-  --max: 1312px;
-  --gutter: clamp(16px, 3vw, 32px);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   color-scheme: light dark;
 }
 
-/* dark: explicit (data-theme set by the inline script in <head>), or the system when JS is off */
-:root[data-theme="dark"] {
-  --bg: #101418;
-  --text: #f7f8f5;
-  --secondary: #a3aab0;
-  --line: #2a3138;
-  --panel: #171c21;
-  --link: var(--fonte);
-  color-scheme: dark;
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-}
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg: #101418;
-    --text: #f7f8f5;
-    --secondary: #a3aab0;
-    --line: #2a3138;
-    --panel: #171c21;
-    --link: var(--fonte);
+  :root {
+    --bg: #090909;
+    --text: #f3f3f2;
+    --body: #b8b8b8;
+    --secondary: #767676;
+    --line: #242424;
+    --underline: #484848;
   }
 }

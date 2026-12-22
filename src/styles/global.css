@@ -1,397 +1,41 @@
 @import "./fonts.css";
 @import "./tokens.css";
-@import "./sections.css";
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-}
-html {
-  /* reserve the scrollbar's space on every page, so short pages (/legal) don't re-centre the header */
-  scrollbar-gutter: stable;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--sans);
-  font-size: 16px;
-  -webkit-text-size-adjust: 100%;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  hanging-punctuation: first;
-}
-body {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
-}
-h1,
-h2,
-h3,
-p,
-ul,
-dl,
-dd,
-figure {
   margin: 0;
   padding: 0;
 }
-ul {
-  list-style: none;
-}
-::selection {
-  background: var(--fonte);
-  color: var(--ink);
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+body {
+  position: relative;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--body);
+  font: 400 16px / 28px var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
+
+::selection {
+  background: color-mix(in srgb, var(--text) 18%, transparent);
+}
+
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--text);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* links: underline draws in from the left */
-.link {
-  position: relative;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  padding-bottom: 2px;
-  transition:
-    background-size 0.45s var(--ease),
-    color 0.2s;
-}
-.link:hover {
-  color: var(--link);
-  background-size: 100% 1px;
-}
-.link.is-link {
-  color: var(--link);
-  background-size: 100% 1px;
-}
-.link.is-link:hover {
-  background-size: 0 1px;
-  background-position: 100% 100%;
-}
-
-.wrap {
-  max-width: var(--max);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-.mono {
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 20px;
-  letter-spacing: 0;
-  font-variant-numeric: tabular-nums;
-}
-.dim {
-  color: var(--secondary);
-}
-
-/* header */
-.top {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 5;
-  /* hidden tooltips sit past the right edge until hovered (then __fitTip pulls them in): a fixed element escapes
-     the body's clip, so clip here or phones and tablets widen the whole page to fit them */
-  overflow-x: clip;
-  padding-block: clamp(16px, 2.4vw, 28px);
-}
-.label,
-section.block {
-  scroll-margin-top: 96px;
-}
-.logo {
-  display: block;
-  width: fit-content;
-  color: var(--text);
-}
-.logo svg {
-  display: block;
-  height: 26px;
-  width: auto;
-  margin-left: -4px;
-}
-
-/* hero */
-.hero {
-  position: relative;
-  min-height: max(560px, 100svh);
-  display: flex;
-  align-items: flex-end;
-}
-/* the scene: one fixed layer behind the whole page */
-.scene {
-  --ax: 0.5;
-  --ay: 0;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100lvh;
-  z-index: -1;
-  pointer-events: none;
-  will-change: transform;
-  contain: strict;
-}
-@media (max-aspect-ratio: 4 / 5) {
-  .scene {
-    --ax: 0.36;
-    --ay: 0;
-  }
-}
-.scene picture,
-.scene img,
-.scene .live {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.scene img {
-  object-fit: cover;
-  object-position: calc(var(--ax) * 100%) calc(var(--ay) * 100%);
-  -webkit-mask-image: linear-gradient(#000 72%, transparent);
-  mask-image: linear-gradient(#000 72%, transparent);
-  transition: opacity 1.4s ease;
-}
-.scene .live {
-  opacity: 0;
-  transition: opacity 1.4s ease;
-}
-.scene .live canvas {
-  display: block;
-}
-.scene.is-live .live {
-  opacity: 1;
-}
-.scene.is-live img {
-  opacity: 0;
-}
-/* poster only (no WebGL, or reduced motion): dim it as the page scrolls */
-@supports (animation-timeline: scroll()) {
-  .scene:not(.is-live) picture {
-    animation: dim linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 90svh;
-  }
-}
-@keyframes dim {
-  to {
-    opacity: 0.22;
-  }
-}
-
-.hero-text {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  padding-bottom: clamp(48px, 8vh, 96px);
-}
-h1 {
-  font-weight: 500;
-  font-size: clamp(26px, 3.1vw, 60px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-  max-width: 26em;
-}
-/* soft scrims: the page colour, feathered, behind small text so the river never fights it (no visible boxes) */
-.def,
-.label {
-  position: relative;
-  isolation: isolate;
-}
-.def::before,
-.label::before {
-  content: "";
-  position: absolute;
-  inset: -36px -56px;
-  z-index: -1;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 82%, transparent) 40%, transparent);
-  pointer-events: none;
-}
-body {
-  overflow-x: clip;
-}
-/* the text scrims reach 56px past their text: keep them inside the page (the body's clip propagates to the viewport,
-   which on phones and tablets does not stop the layout viewport from widening to fit them) */
-main {
-  overflow-x: clip;
-}
-@media (max-width: 760px) {
-  .def::before,
-  .label::before {
-    inset: -24px -16px;
-  }
-}
-
-/* 44px hit area without moving the underline */
-.link::after {
-  content: "";
-  position: absolute;
-  inset: -12px -6px;
-}
-
-/* header: one fixed pill, top right: theme switch | contact links, a hairline between them. The bar around it is
-   transparent and lets clicks through. The logo is not in it: it sits at the top of the page and scrolls away. */
-.bar {
-  display: flex;
-  justify-content: flex-end;
-  pointer-events: none;
-}
-.ctl {
-  --h: 28px;
-  display: flex;
-  align-items: center;
-  height: calc(var(--h) + 2px);
-  margin-top: calc(26px * 0.57 - var(--h) / 2 - 1px); /* centre on the x-height of the wordmark */
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg); /* solid: content scrolls under it */
-  pointer-events: auto;
-}
-/* the two groups inside are flat: only the outer pill has an outline */
-.ctl .tsw {
-  margin-top: 0;
-  border: 0;
-  background: none;
-}
-.ctl .tsw-thumb {
-  top: 0;
-  left: 0;
-  width: var(--w);
-}
-.ctl .tsw:not(.tsw-links) {
-  margin-right: 13px;
-}
-.ctl .tsw:not(.tsw-links)::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: -7px;
-  width: 1px;
-  height: 16px;
-  transform: translateY(-50%);
-  background: var(--line);
-}
-/* only the logo itself takes clicks */
-.top-logo .logo {
-  pointer-events: auto;
-}
-.top-logo {
-  position: absolute;
-  inset: 0 0 auto 0;
-  z-index: 6; /* above the fixed header, whose empty middle would otherwise catch its clicks */
-  pointer-events: none;
-  padding-block: clamp(16px, 2.4vw, 28px);
-}
-
-/* theme switch: three-state segmented control, hairline pill, sliding thumb */
-.tsw {
-  --w: 36px;
-  --h: 28px;
-  position: relative;
-  display: flex;
-  height: var(--h);
-  margin-top: calc(26px * 0.57 - var(--h) / 2); /* centre on the x-height of the wordmark */
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--secondary);
-  background: var(--bg);
-}
-.tsw-thumb {
-  position: absolute;
-  top: -1px;
-  left: -1px;
-  width: calc(var(--w) + 2px);
-  height: var(--h);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--text) 9%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 16%, transparent);
-  transition: transform 0.28s cubic-bezier(0.3, 1.2, 0.45, 1);
-}
-:root[data-pref="light"] .tsw-thumb {
-  transform: translateX(var(--w));
-}
-:root[data-pref="dark"] .tsw-thumb {
-  transform: translateX(calc(var(--w) * 2));
-}
-.tsw :is(button, a) {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: var(--w);
-  height: calc(var(--h) - 2px);
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  transition: color 0.2s;
-}
-.tsw :is(button, a)::before {
-  content: "";
-  position: absolute;
-  inset: -9px 0;
-} /* 44px hit area */
-.tsw :is(button, a):hover {
-  color: var(--text);
-}
-.tsw :is(button, a)[aria-checked="true"],
-:root[data-pref="system"] .tsw :is(button, a)[data-v="system"],
-:root[data-pref="light"] .tsw :is(button, a)[data-v="light"],
-:root[data-pref="dark"] .tsw :is(button, a)[data-v="dark"] {
-  color: var(--text);
-}
-.tsw :is(button, a):focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-}
-.tsw-dot {
-  position: absolute;
-  bottom: 3px;
-  left: 50%;
-  width: 2px;
-  height: 2px;
-  margin-left: -1px;
-  border-radius: 50%;
-  background: var(--fonte);
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-:root[data-pref="system"] .tsw :is(button, a)[data-v="system"] .tsw-dot,
-:root[data-pref="light"] .tsw :is(button, a)[data-v="light"] .tsw-dot,
-:root[data-pref="dark"] .tsw :is(button, a)[data-v="dark"] .tsw-dot {
-  opacity: 1;
-}
-/* quiet label: centred under its own icon, shifted inward only as far as needed to stay in the viewport (see the script in ThemeSwitch) */
-.tip {
-  position: absolute;
-  top: calc(100% + 14px);
-  left: 50%;
-  transform: translate(calc(-50% + var(--shift, 0px)), -2px);
-  font: 13px / 20px var(--mono);
-  color: var(--secondary);
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 0.2s,
-    transform 0.2s;
-}
-.tsw :is(button, a):hover .tip,
-.tsw :is(button, a):focus-visible .tip,
-.tip.show {
-  opacity: 1;
-  transform: translate(calc(-50% + var(--shift, 0px)), 0);
-}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -400,71 +44,58 @@ main {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-@media (prefers-reduced-motion: reduce) {
-  .tsw-thumb,
-  .tsw-dot,
-  .tip {
-    transition: none;
-  }
-}
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.5s;
-  animation-timing-function: ease;
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none;
-  }
-}
-
-/* theme switch: the colour tokens themselves interpolate (registered in tokens.css), so every
-   colour on the page, gradients and scrims included, moves together in one step */
-html.theme-anim {
-  /* surfaces fade; text flips at the midpoint of the fade (a crossfade would pass through
-     the background's own grey and vanish for a moment) */
-  transition:
-    --bg 0.5s ease,
-    --line 0.5s ease,
-    --panel 0.5s ease,
-    --text 0.25s steps(1, end),
-    --secondary 0.25s steps(1, end),
-    --link 0.25s steps(1, end);
-}
-
-/* header links: same pill and behaviour as the switch, without the thumb; labels align to the right edge */
-.tsw-links :is(a, button) {
-  display: grid;
-  place-items: center;
-  width: var(--w);
-  height: calc(var(--h) - 2px);
-  border-radius: 999px;
+main.page {
   position: relative;
+  z-index: 1;
+  max-width: 592px;
+  margin: 0 auto;
+  padding: 112px 32px 88px;
 }
-.tsw-links :is(a, button):hover {
-  background: color-mix(in srgb, var(--text) 9%, transparent);
+
+.logo {
+  display: inline-block;
+  color: var(--text);
+  line-height: 0;
+  text-decoration: none;
 }
-/* phones: the controls belong to the top of the page, like the logo, and scroll away with it (a pill floating
-   over a one-column page covers what is under the thumb). Taller targets for a finger. */
-@media (max-width: 599px) {
-  .top {
-    position: absolute;
-  }
-  .ctl,
-  .ctl .tsw {
-    --h: 34px;
-  }
-  .ctl {
-    margin-top: calc(26px * 0.57 - var(--h) / 2 - 1px);
-  }
+
+.logo svg {
+  display: block;
+  height: 22px;
+  width: auto;
 }
-/* narrow phones: the seven controls share what the logo leaves (its 117px, the gutters, the pill's own 15px and
-   a scrollbar), down to 22px each */
-@media (max-width: 460px) {
-  .tsw {
-    --w: clamp(22px, calc((100vw - 188px) / 7), 36px);
+
+.prose a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
+}
+
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.dim {
+  color: var(--secondary);
+}
+
+@media (max-width: 560px) {
+  body {
+    font-size: 15.5px;
+    line-height: 26px;
+  }
+
+  main.page {
+    padding: 48px 22px 64px;
   }
 }

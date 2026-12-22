@@ -1,5 +1,5 @@
 ---
-import Header from "../components/Header.astro";
+import Logo from "../components/Logo.astro";
 import Base from "../layouts/Base.astro";
 ---
 
@@ -9,28 +9,73 @@ import Base from "../layouts/Base.astro";
   canonical="https://amontlabs.com/legal"
   robots="noindex"
 >
-  <Header />
-  <main class="legal">
-    <div class="wrap">
-      <div class="legal-body">
-        <h1>Legal notice</h1>
-        <p class="mono dim sub">Mentions légales</p>
+  <main class="page legal">
+    <Logo />
 
-        <h2 class="mono dim">Publisher</h2>
-        <p>Amont Labs is the trade name of Antton Lepretre, <span lang="fr">entrepreneur individuel</span> (EI), Paris, France.<br />Contact: <a class="link is-link" href="mailto:hello@amontlabs.com">hello@amontlabs.com</a>. Postal address on request.</p>
+    <div class="prose legal-body">
+      <h1>Legal notice</h1>
+      <p class="mono dim sub">Mentions légales</p>
 
-        <h2 class="mono dim">Hosting</h2>
-        <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States.<br /><a class="link is-link" href="mailto:legalnotices@vercel.com">legalnotices@vercel.com</a> · <a class="link is-link" href="https://vercel.com">vercel.com</a></p>
+      <h2 class="mono dim">Publisher</h2>
+      <p>Amont Labs is the trade name of Antton Lepretre, <span lang="fr">entrepreneur individuel</span> (EI), Paris, France.<br />Contact: <a href="mailto:hello@amontlabs.com">hello@amontlabs.com</a>. Postal address on request.</p>
 
-        <h2 class="mono dim">Personal data</h2>
-        <p>This site uses no cookies, no analytics and no third-party services. Fonts, images and code are served from this domain.</p>
-        <p>Your theme choice (System, Light or Dark) is stored in your browser's local storage and never leaves your device.</p>
-        <p>Like any host, Vercel processes technical request data (such as IP addresses) to serve and protect the site.</p>
-        <p>For any question about your data: <a class="link is-link" href="mailto:hello@amontlabs.com">hello@amontlabs.com</a>.</p>
+      <h2 class="mono dim">Hosting</h2>
+      <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States.<br /><a href="mailto:legalnotices@vercel.com">legalnotices@vercel.com</a> · <a href="https://vercel.com">vercel.com</a></p>
 
-        <h2 class="mono dim">Source</h2>
-        <p>The site's source code is public at <a class="link is-link" href="https://github.com/amontlabs/amontlabs.com">github.com/amontlabs/amontlabs.com</a>.</p>
-      </div>
+      <h2 class="mono dim">Personal data</h2>
+      <p>This site uses no cookies, no analytics and no third-party services. Fonts, images and code are served from this domain.</p>
+      <p>Like any host, Vercel processes technical request data (such as IP addresses) to serve and protect the site.</p>
+      <p>For any question about your data: <a href="mailto:hello@amontlabs.com">hello@amontlabs.com</a>.</p>
+
+      <h2 class="mono dim">Source</h2>
+      <p>The site's source code is public at <a href="https://github.com/amontlabs/amontlabs.com">github.com/amontlabs/amontlabs.com</a>.</p>
     </div>
+
+    <footer>
+      <a href="/">← Amont Labs</a>
+    </footer>
   </main>
 </Base>
+
+<style>
+  .legal-body {
+    margin-top: 40px;
+  }
+
+  .legal-body h1 {
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .sub {
+    margin-top: 4px;
+  }
+
+  .legal-body h2 {
+    margin: 36px 0 8px;
+    font-weight: 400;
+  }
+
+  .legal-body p + p {
+    margin-top: 14px;
+  }
+
+  footer {
+    margin-top: 56px;
+    font-size: 12.5px;
+    line-height: 20px;
+  }
+
+  footer a {
+    color: var(--secondary);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  footer a:hover {
+    color: var(--text);
+  }
+</style>

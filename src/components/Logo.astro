@@ -6,8 +6,8 @@ const svg = raw
   .replace("<svg ", '<svg aria-hidden="true" focusable="false" ')
   .replace(/<title>.*?<\/title>/, "")
   .replace(/ role="img" aria-label="amont"/, "")
-  .replace('fill="#101418"', 'fill="currentColor"')
-  .replace('fill="#0F9AC3"', 'fill="var(--fonte)"');
+  .replaceAll('fill="#101418"', 'fill="currentColor"')
+  .replaceAll('fill="#0F9AC3"', 'fill="currentColor"');
 ---
 
 <a class="logo" href="/" aria-label="Amont Labs" set:html={svg} />
