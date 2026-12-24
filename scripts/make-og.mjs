@@ -29,14 +29,14 @@ html, body { width: 1200px; height: 630px; overflow: hidden; background: #090909
 .mtn img { width: 100%; height: auto; display: block; filter: grayscale(1) brightness(1.03) contrast(1.12) invert(1); mix-blend-mode: screen; opacity: 0.5; -webkit-mask-image: radial-gradient(ellipse 76% 78% at 70% 62%, #000 18%, rgba(0,0,0,0.45) 56%, transparent 86%); }
 .logo { position: absolute; left: 84px; top: 76px; }
 .logo svg { display: block; }
-h1 { position: absolute; left: 84px; top: 184px; width: 820px; font-weight: 400; font-size: 46px; line-height: 1.2; letter-spacing: -0.025em; color: #f3f3f2; text-wrap: balance; }
-.sub { position: absolute; left: 84px; top: 386px; width: 660px; font-weight: 400; font-size: 21px; line-height: 1.5; color: #9a9a9a; }
+h1 { position: absolute; left: 84px; top: 180px; width: 920px; font-weight: 400; font-size: 38px; line-height: 1.25; letter-spacing: -0.025em; color: #f3f3f2; text-wrap: balance; }
+.sub { position: absolute; left: 84px; top: 374px; width: 680px; font-weight: 400; font-size: 21px; line-height: 1.5; color: #9a9a9a; }
 .foot { position: absolute; left: 84px; right: 84px; bottom: 56px; display: flex; justify-content: space-between; align-items: baseline; padding-top: 22px; border-top: 1px solid #242424; font-family: "Geist Mono", monospace; font-size: 16px; color: #767676; }
 </style></head><body>
 <div class="mtn"><img src="${f("src/assets/signature/poster-light.png")}"></div>
 <div class="logo">${logo}</div>
-<h1>Building Ravine: isolated computers for agents on an opinionated core of deterministic primitives.</h1>
-<p class="sub">Independent open-source software by Antton Lepretre (polarzero), based in Paris.</p>
+<h1>Building Ravine: isolated computers for agents. Outside the machine, it enforces deterministic controls and records every disk write and network call.</h1>
+<p class="sub">Open-source software by Antton Lepretre (polarzero), based in Paris.</p>
 <div class="foot"><span>Ravine · LCU</span><span>amontlabs.com</span></div>
 </body></html>`;
 
