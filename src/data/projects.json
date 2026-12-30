@@ -2,14 +2,14 @@
   "ravine": {
     "version": null,
     "releasedAt": null,
-    "stars": 12,
+    "stars": 14,
     "forks": 1
   },
   "lcu": {
     "version": "v0.18.1",
     "releasedAt": "2026-12-23T00:35:48Z",
-    "stars": 2662,
+    "stars": 2663,
     "forks": 184
   },
-  "updatedAt": "2026-12-30T06:00:15.871Z"
+  "updatedAt": "2026-12-30T14:04:32.441Z"
 }
